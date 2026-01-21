@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Melo Feedback Form</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #8518cd;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .feedback-container {
+      background: #ffffff;
+      padding: 25px;
+      width: 350px;
+      border-radius: 8px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    h2 {
+      text-align: center;
+      color: #333;
+    }
+
+    label {
+      font-weight: bold;
+      display: block;
+      margin-top: 10px;
+    }
+
+    input, textarea, select {
+      width: 100%;
+      padding: 8px;
+      margin-top: 5px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+    }
+
+    textarea {
+      resize: none;
+    }
+    
+   
+
+    button {
+      width: 100%;
+      margin-top: 15px;
+      padding: 10px;
+      background: #007bff;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #0056b3;
+    }
+
+    .note {
+      text-align: center;
+      font-size: 12px;
+      margin-top: 10px;
+      color: #555;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="feedback-container">
+    <h2>Melo Feedback</h2>
+
+    <form id="meloForm" 
+            action= "https://docs.google.com/forms/u/0/d/11-fy43E7TB2-dn7LDmKwV8rxUIqIhWyie8fY8_0crFE/formResponse" target="_self" method="POST" id="mG61Hd" jsmodel="TOfxwf Q91hve CEkLOc" data-shuffle-seed="-508474421200147245" data-in-preview-mode="true">
+      <label>Name</label>
+      <input type="text" name="entry.485428648" placeholder="Enter your name" required>
+
+      <label>Email</label>
+      <input type="email" name="entry.879531967" placeholder="Enter your email" required>
+
+     <!-- Rating Dropdown -->
+     <label>Rating</label>
+      <select name="entry.420194513" required>
+        <option value="">Select rating</option>
+        <option value="Excellent">Excellent</option>
+        <option value="Very Good">Very Good</option>
+        <option value="Good">Good</option>
+        <option value="Average">Average</option>
+        <option value="Poor">Poor</option>
+      </select>
+      <label>Feedback</label>
+      <textarea  name="entry.2040098862" rows="4"
+        placeholder="Share your experience, suggestions, or issues with MELO"
+        required></textarea>
+
+      <button type="submit">Submit </button>
+    </action=>
+
+    <div class="note">Thank you for sharing your feedback about Melo</div>
+  </div>
+
+</form>
+
+</body>
+</html>
