@@ -1,0 +1,140 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Melo Feedback Form</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #180427;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .feedback-container {
+      background: #ffffff;
+      padding: 25px;
+      width: 350px;
+      border-radius: 8px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    h2 {
+      text-align: center;
+      color: #333;
+    }
+
+    label {
+      font-weight: bold;
+      display: block;
+      margin-top: 10px;
+    }
+
+    input, textarea, select {
+      width: 100%;
+      padding: 8px;
+      margin-top: 5px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+    }
+
+    textarea {
+      resize: none;
+    }
+
+    button {
+      width: 100%;
+      margin-top: 15px;
+      padding: 10px;
+      background: #007bff;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #0056b3;
+    }
+    #successMsg{
+    display:none;
+    text-align:center;
+    margin-top:15px;
+    color:#620739;
+    font-weight:bold;
+    }  
+    .note {
+      text-align: center;
+      font-size: 12px;
+      margin-top: 10px;
+      color: #555;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="feedback-container">
+    <h2>Melo Feedback</h2>
+ 
+    <form id="meloForm">
+      <label>Name</label>
+      <input type="text" id="name" placeholder="Enter your name" required>
+
+      <label>Email</label>
+      <input type="email" id="email" placeholder="Enter your email" required>
+
+      <label>Rating</label>
+      <select id="rating" required>
+        <option value="">Select rating</option>
+        <option value="Excellent">Excellent</option>
+        <option value="Very Good">Very Good</option>
+        <option value="Good">Good</option>
+        <option value="Average">Average</option>
+        <option value="Poor">Poor</option>
+      </select>
+
+      <label>Feedback</label>
+      <textarea id="feedback" rows="4"
+        placeholder="Share your experience, suggestions, or issues with MELO"
+        required></textarea>
+
+      <button type="submit">Submit Feedback</button>
+    </form>
+    <div id="successMsg">
+        Thank you ! For submitting your feedback successfully.
+    </div>
+  </div>
+
+  <script>
+  document.getElementById("meloForm").addEventListener("submit", function(e) {
+  e.preventDefault();
+
+  const form = document.getElementById("meloForm");
+  const success = document.getElementById("successMsg");
+
+  let data = new FormData();
+  data.append("entry.485428648", document.getElementById("name").value);
+  data.append("entry.879531967", document.getElementById("email").value);
+  data.append("entry.420194513", document.getElementById("rating").value);
+  data.append("entry.2040098862", document.getElementById("feedback").value);
+
+  fetch("https://docs.google.com/forms/u/0/d/11-fy43E7TB2-dn7LDmKwV8rxUIqIhWyie8fY8_0crFE/formResponse", {
+    method: "POST",
+    body: data
+  })
+      form.reset();
+      success.style.display = "block"; // ✅ show message
+ 
+});
+</script>
+
+</body>
+</html>
